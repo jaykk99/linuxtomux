@@ -696,7 +696,8 @@ def _local_usb_bridge_url() -> str | None:
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
             with opener.open(url + "/health", timeout=0.5) as resp:
                 info = json.loads(resp.read() or b"{}")
-            if info.get("ok") and info.get("service") == "monico-bridge":
+            if (isinstance(info, dict) and info.get("ok")
+                    and info.get("service") == "monico-bridge"):
                 return url
         except (OSError, ValueError, urllib.error.URLError):
             continue
