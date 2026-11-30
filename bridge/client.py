@@ -635,8 +635,10 @@ def _exchange_code(server_url: str, code: str) -> tuple[str, str]:
         raise SystemExit(f"ERROR: could not reach {server_url}. Is the "
                          "server still running, and is the phone on the "
                          "same WiFi?")
+    if not isinstance(body, dict):
+        raise SystemExit("ERROR: invalid pairing response from server.")
     key = body.get("key") or ""
-    if not key:
+    if not isinstance(key, str) or not key:
         raise SystemExit("ERROR: bad or expired pair code. Run monico-pair "
                          "on the Linux box for a fresh code.")
     return key, str(body.get("server_id") or "")
